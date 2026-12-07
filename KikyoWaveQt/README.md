@@ -2,6 +2,12 @@
 
 独立 Qt 5.12.11 Quick 封面墙示例，保留解决方案中的全部旧示例。入口为 `qrc:/qml/Main.qml`，界面与 12 张封面通过 `KikyoWaveQt.qrc` 一并部署，不依赖原网页项目的运行时路径。
 
+## 效果预览
+
+![KikyoWaveQt 流动封面墙与拖动倾斜效果](../GIF/35.png)
+
+## 使用说明
+
 使用 Visual Studio 2022、v143 工具集及 Qt VS Tools，Qt 安装项选择 `Qt5.12.11_msvc2017_32`。链接模块为 `core;gui;qml;quick`；QML 使用 QtQuick 2.12，按需使用 QtQuick.Window 2.12、QtGraphicalEffects 1.12，无需 Qt Quick Controls 2 或 Qt Quick 3D。
 
 打开 `../QtWidgetsApplication.sln`，将 `KikyoWaveQt` 设为启动项目。工程平台选择 **Win32**；解决方案的 **x86** 对应 Win32，并参与生成。解决方案的 x64 仅映射到 Win32 活动配置，不参与该配置下的自动生成，未配置 64 位 Qt kit。可选择 Debug 或 Release，输出分别位于 `../Debug/KikyoWaveQt/`、`../Release/KikyoWaveQt/`，中间文件位于 `obj/Win32/`。
