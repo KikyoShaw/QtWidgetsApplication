@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files"><UniqueIdentifier>{BFF4FA49-9F9B-4C9C-93A2-83C2A1520525}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{42A08932-0669-40CB-9C7F-A45C6DBB1AD4}</UniqueIdentifier></Filter>
+    <Filter Include="QML"><UniqueIdentifier>{4F414658-6536-47A3-8EF0-4151C2D349D2}</UniqueIdentifier></Filter>
+    <Filter Include="Resource Files"><UniqueIdentifier>{CE9A0F32-BF3C-4E12-AF23-B5E9331753E3}</UniqueIdentifier></Filter>
+    <Filter Include="Resource Files\Covers"><UniqueIdentifier>{59E88846-1D03-4A16-88CF-0255E1E43BD1}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="WaveBackend.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="WaveWindow.cpp"><Filter>Source Files</Filter></ClCompile>
+    <QtMoc Include="WaveBackend.h"><Filter>Header Files</Filter></QtMoc>
+    <QtMoc Include="WaveWindow.h"><Filter>Header Files</Filter></QtMoc>
+    <QtRcc Include="KikyoWaveQt.qrc"><Filter>Resource Files</Filter></QtRcc>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="qml\Main.qml"><Filter>QML</Filter></None>
+    <None Include="qml\TopBar.qml"><Filter>QML</Filter></None>
+    <None Include="qml\PlayerBar.qml"><Filter>QML</Filter></None>
+    <None Include="qml\IconButton.qml"><Filter>QML</Filter></None>
+    <None Include="qml\WaveIcon.qml"><Filter>QML</Filter></None>
+    <None Include="qml\RoundedImage.qml"><Filter>QML</Filter></None>
+    <None Include="qml\CoverWall.qml"><Filter>QML</Filter></None>
+    <None Include="qml\CoverColumn.qml"><Filter>QML</Filter></None>
+    <None Include="qml\CoverCard.qml"><Filter>QML</Filter></None>
+    <None Include="README.md" />
+    <Image Include="resources\covers\1.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\2.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\3.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\4.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\5.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\6.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\7.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\8.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\9.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\10.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\11.jpg"><Filter>Resource Files\Covers</Filter></Image>
+    <Image Include="resources\covers\12.jpg"><Filter>Resource Files\Covers</Filter></Image>
+  </ItemGroup>
+</Project>

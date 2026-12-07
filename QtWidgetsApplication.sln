@@ -77,6 +77,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ScreenCapture", "ScreenCapt
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Danmaku", "Danmaku\Danmaku.vcxproj", "{D862BA3E-1B90-4DD2-8E7A-3ED1DBCA7496}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "KikyoWaveQt", "KikyoWaveQt\KikyoWaveQt.vcxproj", "{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -85,6 +87,12 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}.Debug|x64.ActiveCfg = Debug|Win32
+		{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}.Debug|x86.ActiveCfg = Debug|Win32
+		{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}.Debug|x86.Build.0 = Debug|Win32
+		{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}.Release|x64.ActiveCfg = Release|Win32
+		{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}.Release|x86.ActiveCfg = Release|Win32
+		{A704C1E8-6479-4A8F-9F35-2D6894FE76A1}.Release|x86.Build.0 = Release|Win32
 		{D91A5C65-A1CE-4155-ACA4-8D545376BB2D}.Debug|x64.ActiveCfg = Debug|Win32
 		{D91A5C65-A1CE-4155-ACA4-8D545376BB2D}.Debug|x86.ActiveCfg = Debug|Win32
 		{D91A5C65-A1CE-4155-ACA4-8D545376BB2D}.Debug|x86.Build.0 = Debug|Win32
