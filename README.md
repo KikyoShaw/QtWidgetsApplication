@@ -244,7 +244,15 @@ Qt Creator 可打开 [slidepuzzlewidget.pro](slidepuzzlewidget/slidepuzzlewidget
 
 ## 相关项目
 
-[QCefBrowser](https://github.com/KikyoShaw/QCefBrowser) · [vlcPlayer](https://github.com/KikyoShaw/vlcPlayer) · [ffmpegPlayer](https://github.com/KikyoShaw/ffmpegPlayer) · [MuPDF-Qt](https://github.com/KikyoShaw/MuPDF-Qt) · [OFDEditor](https://github.com/KikyoShaw/OFDEditor) · [QtNotepadPlusPlus](https://github.com/KikyoShaw/QtNotepadPlusPlus) · [QRcode-Qt](https://github.com/KikyoShaw/QRcode-Qt)
+| 项目 | 说明 |
+| --- | --- |
+| [QCefBrowser](https://github.com/KikyoShaw/QCefBrowser) | Qt 集成 CEF 浏览器 |
+| [vlcPlayer](https://github.com/KikyoShaw/vlcPlayer) | 基于 VLC 的 Qt 播放器 |
+| [ffmpegPlayer](https://github.com/KikyoShaw/ffmpegPlayer) | 基于 FFmpeg 的 Qt 播放器 |
+| [MuPDF-Qt](https://github.com/KikyoShaw/MuPDF-Qt) | 基于 MuPDF 的 PDF 阅读器 |
+| [OFDEditor](https://github.com/KikyoShaw/OFDEditor) | OFD 文档阅读器 |
+| [QtNotepadPlusPlus](https://github.com/KikyoShaw/QtNotepadPlusPlus) | Qt 文本编辑器 |
+| [QRcode-Qt](https://github.com/KikyoShaw/QRcode-Qt) | Qt 二维码生成示例 |
 
 ## 许可证
 
