@@ -23,9 +23,16 @@ FocusScope {
     readonly property real planeWidth: Math.max(width, coverage.width || width)
     readonly property real planeHeight: Math.max(height, coverage.height || height)
     readonly property real perspective: coverage.perspective || 1400
-    readonly property int poolCount: covers && covers.length > 0
-        ? Math.max(6, Math.ceil(Math.max(planeWidth / stride + 4, focusSlot + 1,
+    readonly property real capacitySize: wheelActive && pendingCardSize >= 0
+        ? Math.min(baseSize, pendingCardSize) : baseSize
+    readonly property real capacityStride: capacitySize + 12
+    readonly property int requiredPoolCount: covers && covers.length > 0
+        ? Math.max(6, Math.ceil(Math.max(planeWidth / capacityStride + 4, focusSlot + 1,
             pendingFocus ? pendingFocus.slot + 1 : 0) / 2) * 2) : 0
+    readonly property int requiredCopyCount: covers && covers.length > 0
+        ? Math.ceil((planeHeight + capacityStride * 2) / (covers.length * capacityStride)) + 1 : 0
+    property int poolCount: 0
+    property int copyCount: 0
     readonly property bool autoActive: motionEnabled && motionAllowed && !reducedMotion
         && visible && covers && covers.length > 0
 
@@ -322,6 +329,18 @@ FocusScope {
         updateHover(x, y);
     }
 
+    function syncZoomCapacity() {
+        if (!ready) return;
+        // A wheel burst can reverse across a threshold repeatedly. Keep the
+        // existing delegates until the last input has settled, then release
+        // only the unused tail. The pending target is covered before commit.
+        var retain = wheelActive && requiredPoolCount > 0;
+        var nextCopies = retain ? Math.max(copyCount, requiredCopyCount) : requiredCopyCount;
+        var nextPool = retain ? Math.max(poolCount, requiredPoolCount) : requiredPoolCount;
+        if (copyCount !== nextCopies) copyCount = nextCopies;
+        if (poolCount !== nextPool) poolCount = nextPool;
+    }
+
     function syncColumnPool() {
         if (!ready) return;
         // Keep the model object stable: integer Repeater model replacement
@@ -433,8 +452,12 @@ FocusScope {
     onVisibleChanged: if (ready) { stopTransient(); refreshHover(); if (visible) armIdle(); }
     onWidthChanged: if (ready) { stopTransient(); refreshHover(); armIdle(); }
     onHeightChanged: if (ready) { stopTransient(); refreshHover(); armIdle(); }
-    // The pool keeps an existing focused/pending slot through size changes;
-    // an empty source list is the only case that removes all slots at once.
+    onRequiredPoolCountChanged: syncZoomCapacity()
+    onRequiredCopyCountChanged: syncZoomCapacity()
+    onWheelActiveChanged: syncZoomCapacity()
+
+    // All geometry and hit testing use the retained ring capacity, not the
+    // transient required size, so preallocated columns cannot change the seam.
     onPoolCountChanged: {
         if (ready && previousPoolCount > 0 && poolCount > 0) {
             var rank = focusSlot >= 0 ? rankForSlot(focusSlot) : 0;
@@ -450,7 +473,7 @@ FocusScope {
         syncColumnPool();
         if (ready && focusSlot >= poolCount) exitFocus();
     }
-    Component.onCompleted: { ready = true; previousClock = clock; syncColumnPool(); }
+    Component.onCompleted: { ready = true; previousClock = clock; syncZoomCapacity(); }
     Component.onDestruction: { idle.stop(); wheelSettled.stop(); zoomCommit.stop(); glide.stop(); flowClock.stop(); }
 
     Keys.onPressed: {

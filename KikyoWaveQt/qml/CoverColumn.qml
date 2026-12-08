@@ -31,8 +31,7 @@ Item {
         : (centreX < focusCentreX ? -extra / 2 : extra / 2)
     // A complete spare period covers the track's full wrap interval. Node identities
     // depend on the source and viewport, never on elapsed scrolling time.
-    readonly property int copyCount: sourceCount > 0
-        ? Math.ceil((wall.planeHeight + wall.stride * 2) / basePeriod) + 1 : 0
+    readonly property int copyCount: sourceCount > 0 ? wall.copyCount : 0
     readonly property int tileCount: sourceCount * copyCount
     property bool ready: false
 
